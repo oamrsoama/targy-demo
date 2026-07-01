@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Targy Funilaria e Pintura | Mauá, SP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:     #0D0D0D;
+  --ink2:    #141414;
+  --steel:   #1A1A1A;
+  --rule:    #2A2A2A;
+  --chrome:  #C8C8C8;
+  --gold:    #D4A017;
+  --gold2:   #B8891A;
+  --white:   #F2F2F2;
+  --muted:   #777;
+  --display: 'Anton', sans-serif;
+  --body:    'DM Sans', sans-serif;
+  --mono:    'Roboto Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--ink); color: var(--white); font-family: var(--body); overflow-x: hidden; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 56px; height: 68px;
+  background: rgba(13,13,13,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--rule);
+}
+.nav-logo {
+  font-family: var(--display);
+  font-size: 20px; letter-spacing: 4px;
+  color: var(--white);
+}
+.nav-logo em { color: var(--gold); font-style: normal; }
+nav ul { list-style: none; display: flex; gap: 40px; }
+nav ul a {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--muted); text-decoration: none;
+  transition: color .2s;
+}
+nav ul a:hover { color: var(--gold); }
+.nav-btn {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase;
+  background: var(--gold); color: var(--ink); padding: 10px 24px;
+  border: none; cursor: pointer; transition: background .2s; text-decoration: none;
+}
+.nav-btn:hover { background: var(--gold2); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  padding: 120px 56px 80px;
+  display: grid;
+  grid-template-columns: 1fr 480px;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Big diagonal stripe signature element */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -10%; right: -5%;
+  width: 55%; height: 130%;
+  background: linear-gradient(160deg, transparent 40%, rgba(212,160,23,0.04) 40%, rgba(212,160,23,0.07) 55%, transparent 55%);
+  pointer-events: none;
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 10px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 28px;
+}
+.hero-tag::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+
+.hero h1 {
+  font-family: var(--display);
+  font-size: clamp(72px, 9vw, 128px);
+  line-height: .88; letter-spacing: 1px;
+  margin-bottom: 32px;
+}
+.hero h1 .gold { color: var(--gold); }
+.hero h1 .outline {
+  -webkit-text-stroke: 1.5px var(--rule);
+  color: transparent;
+}
+
+.hero-desc {
+  font-size: 15px; line-height: 1.75; color: var(--muted);
+  max-width: 440px; margin-bottom: 48px;
+}
+
+.hero-actions { display: flex; gap: 16px; align-items: center; }
+
+.btn-main {
+  background: var(--gold); color: var(--ink);
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 16px 36px; border: none; cursor: pointer;
+  transition: background .2s, transform .15s; text-decoration: none; display: inline-block;
+}
+.btn-main:hover { background: var(--gold2); transform: translateY(-2px); }
+
+.btn-ghost {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--muted); text-decoration: none;
+  padding-bottom: 2px; border-bottom: 1px solid var(--rule);
+  transition: color .2s, border-color .2s;
+}
+.btn-ghost:hover { color: var(--white); border-color: var(--white); }
+
+/* HERO RIGHT — before/after card */
+.hero-right { position: relative; }
+
+.ba-card {
+  background: var(--steel);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  position: relative;
+}
+
+.ba-label {
+  position: absolute; top: 16px; left: 16px; z-index: 2;
+  font-family: var(--mono); font-size: 9px; letter-spacing: 3px;
+  text-transform: uppercase; background: var(--gold); color: var(--ink);
+  padding: 4px 10px; font-weight: 500;
+}
+
+/* Simulated before/after with CSS gradient */
+.ba-visual {
+  width: 100%; height: 300px;
+  background:
+    linear-gradient(90deg,
+      #1e1e1e 0%, #2a2a2a 48%, #2a2a2a 52%,
+      #3a3020 100%
+    );
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+
+.ba-visual::before {
+  content: 'ANTES';
+  position: absolute; left: 20px; bottom: 16px;
+  font-family: var(--display); font-size: 32px; color: rgba(255,255,255,0.08);
+  letter-spacing: 4px;
+}
+.ba-visual::after {
+  content: 'DEPOIS';
+  position: absolute; right: 20px; bottom: 16px;
+  font-family: var(--display); font-size: 32px; color: rgba(212,160,23,0.2);
+  letter-spacing: 4px;
+}
+
+.ba-divider {
+  position: absolute; left: 50%; top: 0; bottom: 0;
+  width: 2px; background: var(--gold);
+  transform: translateX(-50%);
+}
+.ba-divider::before {
+  content: '';
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 32px; height: 32px;
+  background: var(--gold); border-radius: 50%;
+}
+
+.ba-car-left {
+  position: absolute; left: 10%; top: 50%; transform: translateY(-50%);
+  font-size: 80px; opacity: .15; filter: grayscale(1);
+}
+.ba-car-right {
+  position: absolute; right: 10%; top: 50%; transform: translateY(-50%);
+  font-size: 80px; opacity: .5;
+}
+
+.ba-meta {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px; background: var(--rule);
+}
+.ba-stat { background: var(--steel); padding: 20px 18px; text-align: center; }
+.ba-stat-n {
+  font-family: var(--display); font-size: 36px; color: var(--gold); line-height: 1;
+}
+.ba-stat-l {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--muted); margin-top: 4px;
+}
+
+/* ── MARQUEE ── */
+.marquee-wrap {
+  overflow: hidden; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  padding: 16px 0; background: var(--ink2);
+}
+.marquee-track {
+  display: flex; gap: 0; width: max-content;
+  animation: marquee 20s linear infinite;
+}
+.marquee-item {
+  font-family: var(--display); font-size: 22px; letter-spacing: 4px;
+  text-transform: uppercase; white-space: nowrap;
+  padding: 0 48px; color: var(--rule);
+}
+.marquee-item.lit { color: var(--gold); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── SERVICES ── */
+.services-section { padding: 100px 56px; }
+
+.sec-head { margin-bottom: 64px; }
+.sec-eye {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+}
+.sec-title {
+  font-family: var(--display);
+  font-size: clamp(48px, 6vw, 84px);
+  line-height: .9; letter-spacing: 2px;
+}
+.sec-title .outline {
+  -webkit-text-stroke: 1.5px var(--rule); color: transparent;
+}
+
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--rule);
+}
+
+.svc {
+  background: var(--ink2); padding: 44px 36px;
+  position: relative; overflow: hidden;
+  transition: background .3s;
+  cursor: default;
+}
+.svc:hover { background: var(--steel); }
+
+.svc-bar {
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--rule); transition: background .3s;
+}
+.svc:hover .svc-bar { background: var(--gold); }
+
+.svc-ico { font-size: 28px; margin-bottom: 24px; }
+
+.svc-name {
+  font-family: var(--display); font-size: 30px; letter-spacing: 2px;
+  margin-bottom: 14px; line-height: 1;
+}
+.svc-desc { font-size: 13px; line-height: 1.75; color: var(--muted); }
+
+.svc-chip {
+  display: inline-block; margin-top: 24px;
+  font-family: var(--mono); font-size: 9px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold);
+  border: 1px solid var(--gold); padding: 4px 10px;
+}
+
+/* ── PROCESS ── */
+.process-section {
+  padding: 100px 56px;
+  background: var(--ink2);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.process-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  margin-top: 64px;
+}
+
+.process-steps { display: flex; flex-direction: column; }
+
+.process-step {
+  display: grid; grid-template-columns: 60px 1fr;
+  gap: 0; align-items: stretch;
+  position: relative;
+}
+
+.step-left {
+  display: flex; flex-direction: column; align-items: center;
+}
+
+.step-num {
+  font-family: var(--display); font-size: 13px; letter-spacing: 2px;
+  color: var(--muted); width: 60px; height: 60px;
+  border: 1px solid var(--rule); display: flex; align-items: center;
+  justify-content: center; flex-shrink: 0; transition: border-color .3s, color .3s;
+}
+.process-step:hover .step-num { border-color: var(--gold); color: var(--gold); }
+
+.step-line {
+  width: 1px; background: var(--rule); flex: 1;
+  margin: 0 auto; min-height: 32px;
+}
+.process-step:last-child .step-line { display: none; }
+
+.step-body { padding: 16px 0 40px 28px; }
+.step-title {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--white); margin-bottom: 8px;
+}
+.step-desc { font-size: 13px; line-height: 1.75; color: var(--muted); }
+
+/* big right side */
+.process-right { text-align: right; }
+.process-big {
+  font-family: var(--display);
+  font-size: clamp(70px, 9vw, 120px);
+  line-height: .88; letter-spacing: 2px; color: var(--rule);
+}
+.process-big .gold { color: var(--gold); }
+.process-right-sub {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--muted); margin-top: 20px;
+}
+
+/* ── SOCIAL PROOF ── */
+.proof-section { padding: 100px 56px; }
+
+.proof-numbers {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--rule); margin-top: 64px; margin-bottom: 64px;
+}
+.proof-num-card { background: var(--ink2); padding: 44px 32px; }
+.proof-big {
+  font-family: var(--display); font-size: 64px; color: var(--gold);
+  line-height: 1; margin-bottom: 8px;
+}
+.proof-label {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--muted);
+}
+
+.reviews-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule);
+}
+.review-card {
+  background: var(--ink2); padding: 36px 28px;
+  border-top: 2px solid transparent; transition: border-color .3s;
+}
+.review-card:hover { border-top-color: var(--gold); }
+.review-stars { color: var(--gold); font-size: 13px; margin-bottom: 16px; letter-spacing: 2px; }
+.review-text { font-size: 14px; line-height: 1.7; color: var(--chrome); margin-bottom: 20px; font-style: italic; }
+.review-name {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--muted);
+}
+
+/* ── CTA ── */
+.cta-section {
+  padding: 120px 56px;
+  background: var(--steel);
+  border-top: 1px solid var(--rule);
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content: 'TARGY';
+  position: absolute; font-family: var(--display);
+  font-size: 260px; letter-spacing: 20px;
+  color: rgba(255,255,255,0.018);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  white-space: nowrap; pointer-events: none;
+}
+.cta-title {
+  font-family: var(--display);
+  font-size: clamp(52px, 8vw, 100px);
+  line-height: .9; letter-spacing: 2px; margin-bottom: 28px;
+}
+.cta-title .gold { color: var(--gold); }
+.cta-sub {
+  font-size: 15px; color: var(--muted); line-height: 1.75;
+  max-width: 480px; margin: 0 auto 52px;
+}
+.cta-row { display: flex; gap: 16px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.cta-info {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--muted); text-transform: uppercase;
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 40px 56px;
+  border-top: 1px solid var(--rule);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-logo { font-family: var(--display); font-size: 18px; letter-spacing: 4px; }
+.footer-logo em { color: var(--gold); font-style: normal; }
+.footer-copy {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--muted);
+}
+.footer-location {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  nav { padding: 0 24px; }
+  nav ul { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 100px 24px 64px; }
+  .hero-right { display: none; }
+  .services-section, .process-section, .proof-section, .cta-section { padding: 72px 24px; }
+  .services-grid, .reviews-grid { grid-template-columns: 1fr; }
+  .proof-numbers { grid-template-columns: 1fr 1fr; }
+  .process-grid { grid-template-columns: 1fr; gap: 48px; }
+  .process-right { text-align: left; }
+  footer { padding: 32px 24px; flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">TARGY <em>FUNILARIA</em></div>
+  <ul>
+    <li><a href="#services">Serviços</a></li>
+    <li><a href="#process">Processo</a></li>
+    <li><a href="#reviews">Avaliações</a></li>
+    <li><a href="#contact">Contato</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">Solicitar Orçamento</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-tag">Mauá, São Paulo — Desde 2018</div>
+    <h1>
+      FUNILARIA<br>
+      <span class="gold">& PINTURA</span><br>
+      <span class="outline">DE ELITE</span>
+    </h1>
+    <p class="hero-desc">
+      Reparo, retoque e solda com acabamento impecável. 
+      Cada carro que sai daqui parece ter saído zero da fábrica — porque é o que fazemos.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-main">Pedir Orçamento</a>
+      <a href="#services" class="btn-ghost">Ver Serviços</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="ba-card">
+      <div class="ba-label">Antes &amp; Depois</div>
+      <div class="ba-visual">
+        <div class="ba-car-left">🚗</div>
+        <div class="ba-divider"></div>
+        <div class="ba-car-right">🚗</div>
+      </div>
+      <div class="ba-meta">
+        <div class="ba-stat">
+          <div class="ba-stat-n">7K+</div>
+          <div class="ba-stat-l">Seguidores</div>
+        </div>
+        <div class="ba-stat">
+          <div class="ba-stat-n">157</div>
+          <div class="ba-stat-l">Projetos</div>
+        </div>
+        <div class="ba-stat">
+          <div class="ba-stat-n">100%</div>
+          <div class="ba-stat-l">Satisfação</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">FUNILARIA</span>
+    <span class="marquee-item lit">✦</span>
+    <span class="marquee-item">PINTURA</span>
+    <span class="marquee-item lit">✦</span>
+    <span class="marquee-item">REPARO</span>
+    <span class="marquee-item lit">✦</span>
+    <span class="marquee-item">RETOQUE</span>
+    <span class="marquee-item lit">✦</span>
+    <span class="marquee-item">SOLDA</span>
+    <span class="marquee-item lit">✦</span>
+    <span class="marquee-item">TARGY</span>
+    <span class="marquee-item lit">✦</span>
+    <span class="marquee-item">FUNILARIA</span>
+    <span class="marquee-item lit">✦</span>
+    <span class="marquee-item">PINTURA</span>
+    <span class="marquee-item lit">✦</span>
+    <span class="marquee-item">REPARO</span>
+    <span class="marquee-item lit">✦</span>
+    <span class="marquee-item">RETOQUE</span>
+    <span class="marquee-item lit">✦</span>
+    <span class="marquee-item">SOLDA</span>
+    <span class="marquee-item lit">✦</span>
+    <span class="marquee-item">TARGY</span>
+    <span class="marquee-item lit">✦</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="sec-head">
+    <div class="sec-eye">O Que Fazemos</div>
+    <h2 class="sec-title">NOSSOS<br><span class="outline">SERVIÇOS</span></h2>
+  </div>
+
+  <div class="services-grid">
+    <div class="svc">
+      <div class="svc-bar"></div>
+      <div class="svc-ico">🔧</div>
+      <div class="svc-name">FUNILARIA</div>
+      <p class="svc-desc">Correção de amassados, deformações e danos estruturais na lataria. Trabalhamos com toda a geometria do veículo para um resultado perfeito.</p>
+      <span class="svc-chip">Alta Precisão</span>
+    </div>
+    <div class="svc">
+      <div class="svc-bar"></div>
+      <div class="svc-ico">🎨</div>
+      <div class="svc-name">PINTURA</div>
+      <p class="svc-desc">Pintura automotiva profissional com cabine pressurizada. Combinação de cor perfeita e acabamento brilhante que dura anos.</p>
+      <span class="svc-chip">Cor Exata</span>
+    </div>
+    <div class="svc">
+      <div class="svc-bar"></div>
+      <div class="svc-ico">⚡</div>
+      <div class="svc-name">SOLDA</div>
+      <p class="svc-desc">Solda estrutural e estética com equipamentos de última geração. Peças fixadas com segurança e acabamento impecável.</p>
+      <span class="svc-chip">Estrutural</span>
+    </div>
+    <div class="svc">
+      <div class="svc-bar"></div>
+      <div class="svc-ico">✨</div>
+      <div class="svc-name">RETOQUE</div>
+      <p class="svc-desc">Retoques pontuais em riscos, lascas e danos pequenos. Resultado invisível — você não sabe onde estava o dano.</p>
+      <span class="svc-chip">Invisível</span>
+    </div>
+    <div class="svc">
+      <div class="svc-bar"></div>
+      <div class="svc-ico">🛡</div>
+      <div class="svc-name">PROTEÇÃO</div>
+      <p class="svc-desc">Aplicação de produtos de proteção de pintura (Polimax, Powerbril) para preservar o acabamento por muito mais tempo.</p>
+      <span class="svc-chip">Parceiros Oficiais</span>
+    </div>
+    <div class="svc">
+      <div class="svc-bar"></div>
+      <div class="svc-ico">📋</div>
+      <div class="svc-name">ORÇAMENTO</div>
+      <p class="svc-desc">Avaliação gratuita e orçamento transparente, sem surpresas. Você sabe exatamente o que vai pagar antes de começar.</p>
+      <span class="svc-chip">Grátis</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section" id="process">
+  <div class="sec-head">
+    <div class="sec-eye">Como Trabalhamos</div>
+    <h2 class="sec-title">NOSSO<br><span class="outline">PROCESSO</span></h2>
+  </div>
+
+  <div class="process-grid">
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-left">
+          <div class="step-num">01</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <div class="step-title">Avaliação Gratuita</div>
+          <p class="step-desc">Você traz o carro, a gente avalia cada detalhe e explica exatamente o que precisa ser feito.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left">
+          <div class="step-num">02</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <div class="step-title">Orçamento Transparente</div>
+          <p class="step-desc">Preço fechado antes de começar. Sem cobrança extra no meio do serviço.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left">
+          <div class="step-num">03</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <div class="step-title">Execução com Cuidado</div>
+          <p class="step-desc">Nossa equipe trabalha com atenção em cada detalhe — funilaria, pintura e acabamento final.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-left">
+          <div class="step-num">04</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <div class="step-title">Entrega Garantida</div>
+          <p class="step-desc">Você recebe o carro revisado, limpo e com garantia no serviço. Zero surpresas.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="process-right">
+      <div class="process-big">
+        FEITO<br>COM<br><span class="gold">CUI<br>DA<br>DO</span>
+      </div>
+      <div class="process-right-sub">Cada parafuso importa</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="proof-section" id="reviews">
+  <div class="sec-head">
+    <div class="sec-eye">Resultados Reais</div>
+    <h2 class="sec-title">NÚMEROS<br><span class="outline">QUE FALAM</span></h2>
+  </div>
+
+  <div class="proof-numbers">
+    <div class="proof-num-card">
+      <div class="proof-big">7K+</div>
+      <div class="proof-label">Seguidores no Instagram</div>
+    </div>
+    <div class="proof-num-card">
+      <div class="proof-big">157</div>
+      <div class="proof-label">Projetos Publicados</div>
+    </div>
+    <div class="proof-num-card">
+      <div class="proof-big">5★</div>
+      <div class="proof-label">Avaliação Média</div>
+    </div>
+    <div class="proof-num-card">
+      <div class="proof-big">6+</div>
+      <div class="proof-label">Anos de Experiência</div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Meu carro ficou perfeito. A pintura combinou exatamente com a cor original — não dá pra saber onde foi o reparo."</p>
+      <div class="review-name">— Carlos M., Mauá SP</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Profissionalismo do início ao fim. Orçamento fechado, entregou no prazo e ainda ficou melhor do que eu esperava."</p>
+      <div class="review-name">— Rodrigo S., Santo André SP</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Já usei o serviço duas vezes. A qualidade é consistente e o atendimento é excelente. Recomendo sem hesitar."</p>
+      <div class="review-name">— Fernanda L., São Bernardo SP</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-title">
+    SEU CARRO<br>
+    MERECE O<br>
+    <span class="gold">MELHOR</span>
+  </div>
+  <p class="cta-sub">
+    Venha até nossa oficina em Mauá ou mande uma mensagem agora. 
+    Orçamento gratuito, sem compromisso.
+  </p>
+  <div class="cta-row">
+    <a href="https://wa.me/5511999999999" class="btn-main">💬 Chamar no WhatsApp</a>
+    <span class="cta-info">📍 Rua Nevada 571 — Mauá, SP</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">TARGY <em>FUNILARIA</em></div>
+  <div class="footer-copy">© 2025 Targy Funilaria e Pintura</div>
+  <div class="footer-location">Mauá, São Paulo — Brasil</div>
+</footer>
+
+</body>
+</html>
